@@ -18,13 +18,13 @@ model_type = os.getenv("DEEPSEEK_MODEL") or "deepseek-flash"
 
 model = ChatOpenAI(api_key=api_key, base_url=base_url, model=model_type)
 structured_model = model.with_structured_output(PlanRequest, method="json_mode")
-
 response = structured_model.invoke(
-    "请将以下需求转换成JSON格式，包含goal和steps字段："
-    "为“分析三篇 RAG 相关论文并生成总结”生成结构化任务计划"
+    "为分析三篇RAG相关论文并生成总结制定计划。"
+    "请严格按照以下JSON Schema输出：\n"
+    f"{PlanRequest.model_json_schema()}"
 )
-
 print(type(response))
-print(response.content)
-print(response.tool_calls)
-print(response.usage_metadata)
+print(response.goal)
+
+for i, step in enumerate(response.steps, start=1):
+    print(f"{i}. {step}")
