@@ -32,10 +32,10 @@ def multiply(a: int, b: int) -> int:
 tools = [add, multiply]
 tool_map = {tool.name: tool for tool in tools}
 
-messages = [HumanMessage(content="计算12*22")]
+messages = [HumanMessage(content="计算12*22+5")]
 model_with_tools = model.bind_tools(tools)
 
-tool_response = model_with_tools.invoke("计算12*22+5")
+tool_response = model_with_tools.invoke(messages)
 messages.append(tool_response)
 for tool_call in tool_response.tool_calls:
     print(f"tool_call:\n{tool_call}")
