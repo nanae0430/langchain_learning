@@ -50,9 +50,8 @@ def analyse(state: WorkerState):
 
 def summary(state: State):
     response = model.invoke(
-        f"根据问题和分析进行总结。\n"
-        f"问题：{state['question']}\n"
-        "".join(state["analyses"])
+        f"根据所有文档的分析结果，综合回答用户问题。\n"
+        f"问题：{state['question']}\n" + "\n\n".join(state["analyses"])
     )
     return {"summary": response.content}
 
