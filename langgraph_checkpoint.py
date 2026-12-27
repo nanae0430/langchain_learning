@@ -17,6 +17,7 @@ model = ChatOpenAI(
     model=model_type,
     api_key=api_key,
     base_url=base_url,
+    extra_body={"thinking": {"type": "disabled"}},
 )
 
 
@@ -63,33 +64,21 @@ config_1 = {"configurable": {"thread_id": "session_001"}}
 config_2 = {"configurable": {"thread_id": "session_002"}}
 # 1
 print("-" * 10, 1, "-" * 10)
-result = graph.invoke(
-    {"messages": [HumanMessage(content="我是小明")]},
-    config=config_1,
-    extra_body={"thinking": {"type": "disabled"}},
-)
+result = graph.invoke({"messages": [HumanMessage(content="我是小明")]}, config=config_1)
 
 for message in result["messages"]:
     print(type(message).__name__, message.content)
 
 # 2
 print("-" * 10, 2, "-" * 10)
-result = graph.invoke(
-    {"messages": [HumanMessage(content="我是谁")]},
-    config=config_1,
-    extra_body={"thinking": {"type": "disabled"}},
-)
+result = graph.invoke({"messages": [HumanMessage(content="我是谁")]}, config=config_1)
 
 for message in result["messages"]:
     print(type(message).__name__, message.content)
 
 # 3
 print("-" * 10, 3, "-" * 10)
-result = graph.invoke(
-    {"messages": [HumanMessage(content="我是谁")]},
-    config=config_2,
-    extra_body={"thinking": {"type": "disabled"}},
-)
+result = graph.invoke({"messages": [HumanMessage(content="我是谁")]}, config=config_2)
 
 for message in result["messages"]:
     print(type(message).__name__, message.content)
