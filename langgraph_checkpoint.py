@@ -93,3 +93,18 @@ result = graph.invoke(
 
 for message in result["messages"]:
     print(type(message).__name__, message.content)
+snapshot = graph.get_state(config_1)
+
+print("-" * 30)
+print(snapshot.values)
+print("-" * 30)
+print(snapshot.next)
+print("-" * 30)
+print(snapshot.config)
+print("-" * 30)
+
+for snapshot in graph.get_state_history(config_1):
+    print("Checkpoint:", snapshot.config)
+    print("Next:", snapshot.next)
+    print("State:", snapshot.values)
+    print("-" * 30)
