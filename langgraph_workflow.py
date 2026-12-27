@@ -40,7 +40,8 @@ def dispatch(state: State):
 
 def analyse(state: WorkerState):
     response = model.invoke(
-        f"根据问题分析以下文档。\n"
+        f"提取以下文档中与用户问题相关的信息，"
+        f"无需独立回答完整问题，结果将由汇总节点综合处理。\n"
         f"问题：{state['question']}\n"
         f"文档：{state['document']}"
     )
@@ -49,7 +50,7 @@ def analyse(state: WorkerState):
 
 def summary(state: State):
     response = model.invoke(
-        f"根据问题分析以下文档。\n"
+        f"根据问题和分析进行总结。\n"
         f"问题：{state['question']}\n"
         "".join(state["analyses"])
     )
