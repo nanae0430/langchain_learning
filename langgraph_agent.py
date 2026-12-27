@@ -12,7 +12,11 @@ api_key = os.getenv("DEEPSEEK_API_KEY")
 base_url = os.getenv("DEEPSEEK_BASE_URL")
 model_type = os.getenv("DEEPSEEK_MODEL") or "deepseek-flash"
 
-model = ChatOpenAI(model=model_type, api_key=api_key, base_url=base_url)
+model = ChatOpenAI(
+    model=model_type,
+    api_key=api_key,
+    base_url=base_url,
+)
 
 
 @tool
@@ -55,9 +59,13 @@ builder.add_edge("tools", "llm")
 
 graph = builder.compile()
 
-reuslt = graph.invoke(
-    {"messages": [HumanMessage(content="计算12*12+5")]}, config={"recursion_limit": 20}
+result = graph.invoke(
+    {"messages": [HumanMessage(content="计算12*12+5")]},
+    config={
+        "recursion_limit": 20,
+    },
+    extra_body={"thinking": {"type": "disabled"}},
 )
 
-for message in reuslt["messages"]:
+for message in result["messages"]:
     print(type(message).__name__, message.content)
