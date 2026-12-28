@@ -7,8 +7,6 @@ server = StdioServerParameters(
     command=sys.executable, args=[str(Path(__file__).with_name("mcp_server.py"))]
 )
 
-server = StdioServerParameters(command=sys.executable, args=[str(server_path)])
-
 
 async def main():
     async with Client(server) as client:
