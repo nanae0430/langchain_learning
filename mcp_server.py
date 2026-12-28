@@ -1,19 +1,36 @@
+import httpx
 from mcp.server import MCPServer
 
 mcp = MCPServer("RAG Server")
 
-
-@mcp.tool()
-def search_documents(query: str) -> str:
-    """根据关键词检索文档。"""
-    return f"检索到了与 {query} 相关的文档"
+BASE_URL = "http://127.0.0.1:8001"
 
 
 @mcp.tool()
-def get_document(document_id: int) -> str:
-    """根据文档id检索文档"""
-    return f"检索到了document_id为{document_id}的文档"
+async def search_documents(query: str, top_k: int = 5) -> dict:
+    """根据用户问题检索相关文档片段。"""
+
+    async with httpx.AsyncClient(timeout=30) as client:
+        response = await client.get(
+            f"{BASE_URL}/search", params={"query": query, "top_k": top_k}
+        )
+
+        response.raise_for_status()
+        return response.json()
+
+
+@mcp.tool()
+async def get_document(doc_id: int) -> dict:
+    """根据doc_id检索相关文档片段。"""
+
+    async with httpx.AsyncClient(timeout=30) as client:
+        response = await client.get(
+            f"{BASE_URL}/get" + "/{doc_id}", params={"doc_id": doc_id}
+        )
+
+        response.raise_for_status()
+        return response.json()
 
 
 if __name__ == "__main__":
-    mcp.run(transport="streamable-http", host="127.0.0.1", port=8002)
+    mcp.run(transport="streamable-http", port=8002)
