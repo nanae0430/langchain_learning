@@ -1,5 +1,11 @@
 import httpx
 from mcp.server import MCPServer
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
+token = os.getenv("RAG_ACCESS_TOKEN")
 
 mcp = MCPServer("RAG Server")
 
@@ -25,7 +31,9 @@ async def get_document(doc_id: int) -> dict:
 
     async with httpx.AsyncClient(timeout=30) as client:
         response = await client.get(
-            f"{BASE_URL}/get" + "/{doc_id}", params={"doc_id": doc_id}
+            f"{BASE_URL}/get" + "/{doc_id}",
+            params={"doc_id": doc_id},
+            headers={"Authorization": f"Bearer {token}"},
         )
 
         response.raise_for_status()
