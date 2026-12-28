@@ -10,7 +10,7 @@ async def main():
             print(tool.name)
 
         result = await client.call_tool("search_documents", {"query": "RAG"})
-        result = await client.call_tool("get_document", {"doc_id": 1})
+        result = await client.call_tool("get_document", {"doc_id": 3})
         print(result.content)
 
 
