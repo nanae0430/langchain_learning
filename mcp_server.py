@@ -27,12 +27,11 @@ async def search_documents(query: str, top_k: int = 5) -> dict:
 
 @mcp.tool()
 async def get_document(doc_id: int) -> dict:
-    """根据doc_id检索相关文档片段。"""
+    """根据文档ID获取文档信息。"""
 
     async with httpx.AsyncClient(timeout=30) as client:
         response = await client.get(
-            f"{BASE_URL}/get" + "/{doc_id}",
-            params={"doc_id": doc_id},
+            f"{BASE_URL}/documents/{doc_id}",
             headers={"Authorization": f"Bearer {token}"},
         )
 
