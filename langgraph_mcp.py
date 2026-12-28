@@ -16,6 +16,7 @@ model = ChatOpenAI(
     model=model_type,
     api_key=api_key,
     base_url=base_url,
+    extra_body={"thinking": {"type": "disabled"}},
 )
 
 
@@ -50,6 +51,20 @@ async def main():
 
         result = await graph.ainvoke(
             {"messages": [HumanMessage(content="查询编号为3的文档信息")]},
+            config={"recursion_limit": 20},
+        )
+
+        for message in result["messages"]:
+            print(type(message).__name__, message.content)
+
+        result = await graph.ainvoke(
+            {
+                "messages": [
+                    HumanMessage(
+                        content="检索罗密欧相关文档，根据检索结果生成对罗密欧的描述"
+                    )
+                ]
+            },
             config={"recursion_limit": 20},
         )
 
