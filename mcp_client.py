@@ -1,21 +1,13 @@
 import asyncio
-import sys
-from pathlib import Path
-from mcp import Client, StdioServerParameters
-
-server = StdioServerParameters(
-    command=sys.executable, args=[str(Path(__file__).with_name("mcp_server.py"))]
-)
+from mcp import Client
 
 
 async def main():
-    async with Client(server) as client:
+    async with Client("http://127.0.0.1:8002/mcp") as client:
         tools = await client.list_tools()
 
         for tool in tools.tools:
             print(tool.name)
-            print(tool.description)
-            print(tool.input_schema)
 
         result = await client.call_tool("search_documents", {"query": "RAG"})
 
