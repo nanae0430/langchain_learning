@@ -31,7 +31,8 @@ def write_artifact(task_id: str, relative_path: str, content: str):
 
 def read_artifact(task_id: str, relative_path: str) -> str:
     artifact_dir = _get_artifact_path(task_id, relative_path)
-    artifact_dir.parent.mkdir(parents=True, exist_ok=True)
+    if not artifact_dir.exists() or not artifact_dir.is_file():
+        raise ValueError("Invalid path")
     content = artifact_dir.read_text(encoding="utf-8")
     return content
 
