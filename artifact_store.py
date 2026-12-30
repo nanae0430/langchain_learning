@@ -18,7 +18,6 @@ def _get_artifact_path(task_id: str, relative_path: str) -> Path:
     """获取并校验 Artifact 文件路径"""
     task_dir = _get_task_dir(task_id)
     artifact_dir = WORKSPACE / task_id / relative_path
-    artifact_dir.parent.mkdir(parents=True, exist_ok=True)
     if not artifact_dir.resolve().is_relative_to(task_dir.resolve()):
         raise ValueError("Path traversal detected")
     return artifact_dir
@@ -26,11 +25,13 @@ def _get_artifact_path(task_id: str, relative_path: str) -> Path:
 
 def write_artifact(task_id: str, relative_path: str, content: str):
     artifact_dir = _get_artifact_path(task_id, relative_path)
+    artifact_dir.parent.mkdir(parents=True, exist_ok=True)
     artifact_dir.write_text(content, encoding="utf-8")
 
 
 def read_artifact(task_id: str, relative_path: str) -> str:
     artifact_dir = _get_artifact_path(task_id, relative_path)
+    artifact_dir.parent.mkdir(parents=True, exist_ok=True)
     content = artifact_dir.read_text(encoding="utf-8")
     return content
 
