@@ -5,6 +5,7 @@ from langgraph.prebuilt import ToolNode
 from langchain_core.messages import HumanMessage
 from langchain_openai import ChatOpenAI
 from dotenv import load_dotenv
+from langchain.messages import AIMessage, ToolMessage
 
 load_dotenv()
 
@@ -30,7 +31,20 @@ async def main():
         model_with_tools = model.bind_tools(tools)
 
         async def llm_node(state: MessagesState):
+            print("---------- LLM INPUT ----------")
+
+            for msg in state["messages"]:
+                print(type(msg).__name__, "id:", msg.id)
+
+                if isinstance(msg, AIMessage):
+                    print("tool_calls:", msg.tool_calls)
+                    print("invalid_tool_calls:", msg.invalid_tool_calls)
+
+                elif isinstance(msg, ToolMessage):
+                    print("tool_call_id:", msg.tool_call_id)
+
             response = await model_with_tools.ainvoke(state["messages"])
+
             return {"messages": [response]}
 
         def route(state: MessagesState):
@@ -57,6 +71,8 @@ async def main():
         for message in result["messages"]:
             print(type(message).__name__, message.content)
 
+            if isinstance(message, AIMessage):
+                print("tool_calls:", message.tool_calls)
         result = await graph.ainvoke(
             {
                 "messages": [
@@ -70,6 +86,9 @@ async def main():
 
         for message in result["messages"]:
             print(type(message).__name__, message.content)
+
+            if isinstance(message, AIMessage):
+                print("tool_calls:", message.tool_calls)
 
 
 asyncio.run(main())
