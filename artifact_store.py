@@ -44,3 +44,16 @@ def list_artifacts(task_id: str) -> list[str]:
         for path in task_dir.rglob("*")
         if path.is_file()
     ]
+
+
+if __name__ == "__main__":
+
+    write_artifact("task_001", "analysis/paper.md", "论文分析结果")
+
+    print(read_artifact("task_001", "analysis/paper.md"))
+    print(list_artifacts("task_001"))
+
+    try:
+        read_artifact("task_002", "../task_001/analysis/paper.md")
+    except ValueError as e:
+        print(e)
